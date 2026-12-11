@@ -1,0 +1,29 @@
+{
+  "name": "tooltip-prueba",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": { "test": "jest --verbose" },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/mongoose": "^11.0.4",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^26.6.12",
+    "jest": "^29.7.0",
+    "mongoose": "^8.24.13",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": { "^.+\\.ts$": "ts-jest" },
+    "setupFiles": ["reflect-metadata"]
+  }
+}

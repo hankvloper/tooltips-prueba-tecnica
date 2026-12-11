@@ -1,0 +1,44 @@
+{
+  "peticion": "GET https://console.tooltips.cl/crm/bff/public/pruebas/9f2c…  (sin cabecera Authorization)",
+  "estado": 200,
+  "cuerpo": {
+    "titulo": "Backend Semi Senior",
+    "area": "desarrollo",
+    "seniority": "semi_senior",
+    "duracion_minutos": 20,
+    "iniciado_at": null,
+    "limite_at": null,
+    "candidato": {
+      "nombre": "Camila Rojas",
+      "email": "c.rojas@ejemplo.cl",
+      "rut": "19.882.114-K",
+      "telefono": "+56911112222",
+      "postulante_id": "6a88ad55416202ec80d93092"
+    },
+    "preguntas": [
+      {
+        "id": "p1",
+        "enunciado": "¿Qué devuelve findByIdAndUpdate sin { new: true }?",
+        "explicacion": "La correcta es la B: devuelve el documento anterior a la actualización.",
+        "puntaje": 1,
+        "alternativas": [
+          { "id": "a", "texto": "El documento actualizado" },
+          { "id": "b", "texto": "El documento anterior" },
+          { "id": "c", "texto": "null" }
+        ]
+      },
+      {
+        "id": "p2",
+        "enunciado": "¿Qué pasa si un @Get(':id') se declara antes que un @Get('estadisticas')?",
+        "explicacion": "La correcta es la C. La paramétrica captura la literal y el service intenta un ObjectId con el texto.",
+        "puntaje": 2,
+        "alternativas": [
+          { "id": "a", "texto": "Nest resuelve la literal primero" },
+          { "id": "b", "texto": "Nest levanta un error al arrancar" },
+          { "id": "c", "texto": "La paramétrica se la come y responde 500" },
+          { "id": "d", "texto": "Depende del orden alfabético" }
+        ]
+      }
+    ]
+  }
+}
