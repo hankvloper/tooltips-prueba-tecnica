@@ -6,7 +6,13 @@ const intentoGuardado = {
   prueba_area: 'desarrollo',
   prueba_seniority: 'semi_senior',
   duracion_minutos: 20,
-  candidato: { nombre: 'Camila Rojas', email: 'c.rojas@ejemplo.cl' },
+  candidato: {
+    nombre: 'Camila Rojas',
+    email: 'c.rojas@ejemplo.cl',
+    rut: '19.882.114-K',
+    telefono: '+56911112222',
+    postulante_id: '6a88ad55416202ec80d93092',
+  },
   preguntas: [
     {
       id: 'p1',
@@ -57,5 +63,65 @@ describe('paraRendir', () => {
   it('conserva el enunciado tal cual', async () => {
     const r = await servicio().paraRendir('abc');
     expect(r.preguntas[0].enunciado).toContain('findByIdAndUpdate');
+  });
+});
+
+// ------------------------------------------------------------
+// Tests estructurales: fijan la regla contra futuros renames
+// ------------------------------------------------------------
+
+function valoresHoja(obj: unknown): unknown[] {
+  if (typeof obj !== 'object' || obj === null) return [obj];
+  return Object.values(obj as Record<string, unknown>).flatMap(valoresHoja);
+}
+
+describe('paraRendir ->  nuevas reglas de allowlist de campos', () => {
+  it('cada alternativa expone exactamente id y texto', async () => {
+    const r = await servicio().paraRendir('abc');
+    for (const p of r.preguntas) {
+      for (const a of p.alternativas) {
+        expect(Object.keys(a).sort()).toEqual(['id', 'texto']);
+      }
+    }
+  });
+
+  it('cada pregunta no tiene campos de pauta', async () => {
+    const r = await servicio().paraRendir('abc');
+    const permitidos = new Set(['id', 'enunciado', 'puntaje', 'alternativas']);
+    for (const p of r.preguntas) {
+      for (const k of Object.keys(p)) {
+        expect(permitidos.has(k)).toBe(true);
+      }
+    }
+  });
+
+  it('ninguna alternativa contiene un booleano (correcta aunque se renombre)', async () => {
+    const r = await servicio().paraRendir('abc');
+    for (const p of r.preguntas) {
+      for (const a of p.alternativas) {
+        expect(valoresHoja(a)).not.toContain(true);
+        expect(valoresHoja(a)).not.toContain(false);
+      }
+    }
+  });
+
+  it('el JSON completo no contiene patrones que revelen la respuesta correcta', async () => {
+    const r = await servicio().paraRendir('abc');
+    const json = JSON.stringify(r);
+    expect(json).not.toMatch(/[Ll]a correcta/);
+    expect(json).not.toMatch(/[Cc]orrect[ao]/);
+  });
+
+  it('candidato solo expone nombre y email', async () => {
+    const r = await servicio().paraRendir('abc');
+    expect(Object.keys(r.candidato).sort()).toEqual(['email', 'nombre']);
+  });
+
+  it('candidato no filtra rut ni telefono ni id interno', async () => {
+    const r = await servicio().paraRendir('abc');
+    const json = JSON.stringify(r.candidato);
+    expect(json).not.toContain('rut');
+    expect(json).not.toContain('telefono');
+    expect(json).not.toContain('postulante_id');
   });
 });

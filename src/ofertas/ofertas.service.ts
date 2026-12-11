@@ -27,17 +27,28 @@ export class OfertasService {
       candidato_nombre: o.candidato_nombre,
       vigencia_hasta: o.vigencia_hasta,
       renta_bruta: o.renta_bruta,
-      estado: o.estado,
       respondida_at: o.respondida_at,
     };
   }
 
   /** El listado que consume el sitio público en /carreras. */
   async vacantesPublicadas() {
-    return this.vacantes
+    const vacantes = await this.vacantes
       .find({ estado: 'publicada' })
-      .select('titulo area seniority modalidad ciudad descripcion requisitos publicada_at postulantes_count renta_min renta_max')
       .sort({ publicada_at: -1 })
       .lean();
+
+    return vacantes.map((v) => ({
+      titulo: v.titulo,
+      area: v.area,
+      seniority: v.seniority,
+      modalidad: v.modalidad,
+      ciudad: v.ciudad,
+      descripcion: v.descripcion,
+      requisitos: v.requisitos,
+      publicada_at: v.publicada_at,
+      renta_min: v.renta_min,
+      renta_max: v.renta_max,
+    }));
   }
 }

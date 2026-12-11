@@ -32,11 +32,13 @@ export class IntentosService {
       duracion_minutos: intento.duracion_minutos,
       iniciado_at: intento.iniciado_at,
       limite_at: intento.limite_at,
-      candidato: intento.candidato,
+      candidato: {
+        nombre: intento.candidato.nombre,
+        email: intento.candidato.email,
+      },
       preguntas: intento.preguntas.map((p) => ({
         id: p.id,
         enunciado: p.enunciado,
-        explicacion: p.explicacion,
         puntaje: p.puntaje,
         alternativas: p.alternativas.map((a) => ({
           id: a.id,
